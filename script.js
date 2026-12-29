@@ -1,46 +1,67 @@
 const inputUser = document.querySelector('#input');
-
 const userImg = document.querySelector('.main-info');
 const search = document.getElementById('search');
 const bio = document.querySelector('#bio');
 const repos = document.querySelector('#repo');
 const followers = document.querySelector('#followers');
 const following = document.querySelector('#following');
+const statusMsg = document.getElementById('statusMsg');
 
-const fetchUser = (username) => {
-  fetch(`https://api.github.com/users/${username}`)
-    .then((data) => data.json())
-    .then((jsonData) => {
-      if (jsonData.message === 'Not Found') {
-        alert('User Not Found');
-      } else {
-        userImg.innerHTML = `
-            <img src="${jsonData.avatar_url}" alt="avatar" id="prof-img">
-            <span class="name" id="name">${jsonData.name}</span>
-            <a href="${jsonData.html_url}" id="username">@${jsonData.login}</a>
-            `;
-        bio.innerHTML = jsonData.bio ? jsonData.bio : 'No bio available.';
-        repos.innerHTML = jsonData.public_repos;
-        followers.innerHTML = jsonData.followers;
-        following.innerHTML = jsonData.following;
-      }
-    })
-    .catch((err) => {
-      console.log(`Catch: ${err.message}`);
-    });
+const fetchUser = async (username) => {
+  statusMsg.textContent = 'Loading profile...';
+  try {
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`);
+    const jsonData = await res.json();
+    if (!res.ok || jsonData.message === 'Not Found') {
+      statusMsg.textContent = 'User not found. Please check the username.';
+      return;
+    }
+
+    const displayName = jsonData.name || jsonData.login;
+    userImg.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.src = jsonData.avatar_url;
+    img.alt = `${displayName} avatar`;
+    img.id = 'prof-img';
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'name';
+    nameSpan.id = 'name';
+    nameSpan.textContent = displayName;
+
+    const userLink = document.createElement('a');
+    userLink.href = jsonData.html_url;
+    userLink.target = '_blank';
+    userLink.rel = 'noopener noreferrer';
+    userLink.id = 'username';
+    userLink.textContent = `@${jsonData.login}`;
+
+    userImg.append(img, nameSpan, userLink);
+    bio.textContent = jsonData.bio || 'No bio available.';
+    repos.textContent = jsonData.public_repos;
+    followers.textContent = jsonData.followers;
+    following.textContent = jsonData.following;
+    statusMsg.textContent = '';
+  } catch (err) {
+    console.error('GitHub fetch error:', err);
+    statusMsg.textContent = 'Unable to fetch profile right now. Try again later.';
+  }
 };
 
 const getUser = () => {
   const username = inputUser.value.trim();
-
   if (username.length === 0) {
-    alert('Please enter a valid GitHub username');
-  } else {
-    fetchUser(username);
+    statusMsg.textContent = 'Please enter a valid GitHub username.';
+    return;
   }
-
+  fetchUser(username);
   inputUser.value = '';
 };
 
-// Attach event listener to the search button
 search.addEventListener('click', getUser);
+inputUser.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') getUser();
+});
+
+fetchUser('Rajeevkumar786');
