@@ -4,14 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Github Profile Finder</title>
-    <!-- google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -19,31 +17,36 @@
       <div class="search-container">
         <input
           type="text"
-          name=""
           id="input"
-          placeholder="Enter Github UserName"
-          class=""
+          placeholder="Enter GitHub username (e.g. Rajeevkumar786)"
+          aria-label="GitHub username"
         />
-        <button id="search">Search User</button>
+        <button type="button" id="search">Search User</button>
       </div>
+
+      <p id="statusMsg" class="status-msg" aria-live="polite"></p>
 
       <div class="profile-card">
         <div class="main-info">
-          <img src="./assets/github-logo.png" alt="avatar" id="prof-img" />
-          <span class="name" id="name">Tajul Afreen</span>
-          <a href="" id="username"></a>
+          <img
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='48' fill='%230f172a'/%3E%3Cpath fill='%23f8fafc' d='M48 18C31.4 18 18 31.4 18 48c0 13.3 8.6 24.5 20.5 28.5 1.5.3 2-.6 2-1.4v-5c-8.3 1.8-10.1-4-10.1-4-1.4-3.5-3.3-4.4-3.3-4.4-2.7-1.9.2-1.8.2-1.8 3 .2 4.6 3.1 4.6 3.1 2.7 4.6 7 3.3 8.7 2.5.3-1.9 1-3.3 1.9-4-6.7-.8-13.7-3.3-13.7-14.8 0-3.3 1.2-6 3.1-8.1-.3-.8-1.3-3.8.3-7.9 0 0 2.5-.8 8.2 3.1 2.4-.7 5-1 7.5-1s5.1.3 7.5 1c5.7-3.9 8.2-3.1 8.2-3.1 1.6 4.1.6 7.1.3 7.9 1.9 2.1 3.1 4.8 3.1 8.1 0 11.5-7 14-13.7 14.8 1.1.9 2 2.8 2 5.6v8.3c0 .8.5 1.7 2.1 1.4C69.4 72.5 78 61.3 78 48c0-16.6-13.4-30-30-30z'/%3E%3C/svg%3E"
+            alt="GitHub avatar"
+            id="prof-img"
+          />
+          <span class="name" id="name">GitHub Profile Finder</span>
+          <a href="https://github.com/Rajeevkumar786" target="_blank" rel="noopener noreferrer" id="username">@Rajeevkumar786</a>
         </div>
         <div class="bio">
-          <p id="bio">A full stack developer</p>
-          <p><span id="repo">58</span> Repositories</p>
+          <p id="bio">Search any GitHub username above to inspect live stats.</p>
+          <p><span id="repo">0</span> Repositories</p>
         </div>
         <div class="follow">
           <div class="followers">
-            <span class="no" id="followers">49</span>
+            <span class="no" id="followers">0</span>
             Followers
           </div>
           <div class="following">
-            <span class="no" id="following">19</span>
+            <span class="no" id="following">0</span>
             Following
           </div>
         </div>
